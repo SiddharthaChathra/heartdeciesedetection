@@ -25,7 +25,7 @@ const UserSchema = new mongoose.Schema({
 });
 const User = mongoose.model('User', UserSchema);
 
-// --- 2. MongoDB (Patient History) ---
+//  2. MongoDB (Patient History) 
 const PatientRecordSchema = new mongoose.Schema({
     userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
     age: Number,
@@ -50,7 +50,7 @@ const auth = (req, res, next) => {
     }
 };
 
-// --- Routes ---
+// Routes 
 
 app.post('/api/register', async (req, res) => {
     const { firstName, lastName, mobile, email, password, confirmPassword } = req.body;

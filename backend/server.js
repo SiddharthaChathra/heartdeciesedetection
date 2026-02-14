@@ -11,7 +11,7 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// --- 1. MongoDB (Users) ---
+// 1. MongoDB (Users) 
 mongoose.connect(process.env.MONGO_URI || 'mongodb://localhost:27017/heart_db')
     .then(() => console.log('✅ MongoDB Connected'))
     .catch(err => console.log('❌ Mongo Error:', err));

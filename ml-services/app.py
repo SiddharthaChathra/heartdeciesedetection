@@ -27,7 +27,6 @@ def predict():
         data = request.json['features']
         
         # Convert JSON dictionary to DataFrame
-        # We ensure the columns match the order the model expects
         input_df = pd.DataFrame([data])
         
         # 1. Encode Categorical Columns
@@ -36,7 +35,6 @@ def predict():
         for col in categorical_cols:
             if col in input_df.columns:
                 # Use the saved encoder to transform string to number
-                # We use a helper to handle unseen labels safely (though dropdowns prevent this)
                 val = input_df[col].values[0]
                 try:
                     input_df[col] = encoders[col].transform([val])
@@ -45,7 +43,6 @@ def predict():
                     input_df[col] = 0 
 
         # 2. Scale the features
-        # Ensure column order matches training
         expected_cols = ['Age', 'Sex', 'ChestPainType', 'RestingBP', 'Cholesterol', 'FastingBS', 
                          'RestingECG', 'MaxHR', 'ExerciseAngina', 'Oldpeak', 'ST_Slope']
         
